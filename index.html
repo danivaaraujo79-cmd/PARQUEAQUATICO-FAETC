@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HydroLab · A Ilha da Engenharia & Bio-Aventura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a2f45;--txt:#1d3a4c;--bg:#f4fbfa;--card:#fff;--aqua:#12b8a6;--deep:#0b4f6c;--coral:#ff6a55;--sun:#ffc23c;--violet:#7b5cff;--line:#d5e8e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8f6f4;--txt:#bcd6d4;--bg:#071a24;--card:#0e2a38;--line:#1c4455}}
+:root[data-theme="dark"]{--ink:#e8f6f4;--txt:#bcd6d4;--bg:#071a24;--card:#0e2a38;--line:#1c4455}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;color:var(--ink);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:800}h2{font-size:clamp(1.8rem,4vw,2.8rem)}h3{font-size:1.3rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b4f6c;z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0b4f6c;color:#fff}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.logo{font:800 1.4rem 'Bricolage Grotesque';color:#fff;text-decoration:none;white-space:nowrap}.logo b{color:var(--sun)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{color:#cdeeea;text-decoration:none;padding:8px 13px;border-radius:99px;font-weight:500;font-size:.95rem;white-space:nowrap}
+nav a:hover,nav a.on{background:#12b8a6;color:#04222b}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:1180px;margin:auto;padding:64px 20px}
+.hero{background:linear-gradient(180deg,#0b4f6c 0%,#0f8ea0 55%,#12b8a6 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding:90px 20px 150px;position:relative;z-index:2}.hero h1{color:#fff;max-width:14ch}
+.hero p{max-width:52ch;font-size:1.2rem;color:#e3fbf7}
+.sun{position:absolute;right:8%;top:60px;width:min(30vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe08a,#ffc23c 60%,#ff9a4a);box-shadow:0 0 90px #ffc23c88}
+.waves{position:absolute;bottom:-2px;left:0;width:100%;height:120px}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;text-decoration:none;margin:8px 10px 0 0}
+.btn.alt{background:transparent;border:2px solid #fff}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.tag{display:inline-block;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:99px;background:var(--sun);color:#3b2a00;margin-bottom:12px}
+.zone{border-radius:28px;padding:40px;margin-bottom:26px;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.zone h2{margin:0 0 10px}.art{min-height:200px;border-radius:22px}
+.z1{background:#fff3d6;color:#4a3410;border:3px dashed #ff9a4a}.z1 h2,.z1 h3{color:#b8421f;font-family:'Bricolage Grotesque'}
+.z1 .art{background:radial-gradient(circle at 30% 40%,#ffc23c 0 14%,transparent 15%),radial-gradient(circle at 70% 60%,#ff6a55 0 18%,transparent 19%),radial-gradient(circle at 50% 80%,#12b8a6 0 12%,transparent 13%),#ffe6a8}
+.z2{background:linear-gradient(135deg,#12b8a6,#2f7bff);color:#eafffb}.z2 h2,.z2 h3{color:#fff}
+.z2 .art{background:repeating-conic-gradient(#ffffff22 0 25%,#ffffff0d 0 50%) 0 0/36px 36px,linear-gradient(160deg,#ff6a55,#ffc23c)}
+.z3{background:#0b0716;color:#c9c3de;border:1px solid #2b2150}.z3 h2,.z3 h3{color:#fff}
+.z3 .art{background:radial-gradient(circle at 50% 100%,#7b5cff,transparent 65%),linear-gradient(180deg,#0b0716,#241552)}
+.z4{background:var(--card);border:1px solid var(--line)}
+.z4 .art{background:linear-gradient(180deg,#bfeef0,#0b4f6c)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--deep);color:#fff}
+.pic{border-radius:22px;overflow:hidden}.pic svg{width:100%;height:100%;min-height:210px;display:block}.scroll{overflow-x:auto}.price{font:800 2rem 'Bricolage Grotesque';color:var(--coral)}
+.room{padding:0;overflow:hidden}.room .art{border-radius:0;min-height:150px}.room div.in{padding:22px}
+.sunset{background:linear-gradient(180deg,#2a1b4a 0%,#8a3a6b 35%,#e8654e 70%,#ffb45a 100%);color:#ffeede}
+.sunset h2,.sunset h3{color:#fff3e3;font-family:Georgia,'Bricolage Grotesque',serif;font-weight:500}
+.sunset .card{background:#ffffff14;border-color:#ffffff30;backdrop-filter:blur(6px)}
+.org{display:flex;flex-direction:column;align-items:center;gap:14px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 22px;text-align:center;min-width:200px}
+.node b{display:block;color:var(--ink)}.node small{color:var(--coral);font-weight:700}
+.ceo{background:var(--deep);color:#fff}.ceo b{color:#fff}.ceo small{color:var(--sun)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.stat{font:800 2.4rem 'Bricolage Grotesque';color:var(--aqua)}
+footer{background:#0b4f6c;color:#cdeeea;text-align:center;padding:36px 20px}
+.note{font-size:.9rem;opacity:.8}
+@media (max-width:640px){.sun{display:none}.zone{padding:24px}}
+@media (prefers-reduced-motion:no-preference){.sun{animation:b 6s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(14px)}}}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="#inicio">Hydro<b>Lab</b></a>
+<nav id="nav">
+<a href="#inicio">Início</a><a href="#zonas">Zonas</a><a href="#pacotes">Pacotes</a><a href="#hospedagem">Hospedagem</a><a href="#spa">Spa & Bar</a><a href="#saude">Saúde</a><a href="#empresa">Empresa</a><a href="#publico">Público</a><a href="#negocio">Negócio</a><a href="#equipe">Equipe</a>
+</nav></div></header>
+
+<main>
+<section class="page" id="inicio">
+<div class="hero"><div class="sun"></div>
+<div class="wrap"><h1>A Ilha da Engenharia & Bio-Aventura</h1>
+<p>Um complexo turístico de praia onde a física da água, a robótica marinha e a arquitetura biomimética viram diversão. Cada idade tem o seu território.</p>
+<a class="btn" href="#pacotes">Ver pacotes</a><a class="btn alt" href="#zonas">Conhecer as zonas</a></div>
+<svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 10 400 110 600 60 S1000 10 1200 60 V120 H0Z" fill="#f4fbfa"/></svg></div>
+<div class="wrap"><h2>Um ecossistema, quatro mundos</h2>
+<div class="grid">
+<div class="card"><span class="tag">3 a 8 anos</span><h3>Solar-Vintage Cove</h3><p>Brinquedos retrô de madeira e latão sob velas náuticas.</p></div>
+<div class="card"><span class="tag">9 a 13 anos</span><h3>Observatório de Atlantis</h3><p>RPG de mesa numa cúpula de vidro com vista para o mar.</p></div>
+<div class="card"><span class="tag">14 a 18 anos</span><h3>Sub-Zero Sonar Club</h3><p>Boate teen com teto de vidro sob uma piscina rasa.</p></div>
+<div class="card"><span class="tag">Todas as idades</span><h3>HydroLab</h3><p>Toboáguas magnéticos, ondas programáveis e oficinas maker.</p></div>
+</div></div></section>
+
+<section class="page" id="zonas"><div class="wrap"><h2>As zonas do complexo</h2>
+<div class="zone z1"><div><span class="tag">3 a 8 anos</span><h2>Solar-Vintage Cove (Enseada Mecânica)</h2><p>Praça sombreada por velas náuticas de linho, com brinquedos de madeira naval e latão inspirados em Júlio Verne: gira-gira a pedais que bombeia água para chafarizes, gangorras com contrapesos visíveis, balanços de corda e mini-submarinos de molas. Tudo analógico e tátil.</p></div><div class='art pic' role='img' aria-label='Praça retrô com velas náuticas, gira-gira e balanço'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#ffe6a8'/><circle cx='330' cy='50' r='30' fill='#ffc23c'/><path d='M40 20H130L85 90Z M150 10H250L200 100Z' fill='#fff8e8' stroke='#b8421f' stroke-width='3'/><rect y='170' width='400' height='70' fill='#12b8a6'/><circle cx='110' cy='175' r='38' fill='none' stroke='#8a5a2b' stroke-width='8'/><path d='M72 175H148M110 137V213' stroke='#8a5a2b' stroke-width='6'/><path d='M250 100V178M320 100V178M250 100H320M270 100V150M300 100V150' stroke='#b8421f' stroke-width='5'/><rect x='268' y='150' width='34' height='8' fill='#ff6a55'/><path d='M190 200q10-20 20 0t20 0' stroke='#fff' stroke-width='4' fill='none'/></svg></div></div>
+<div class="zone z2"><div><span class="tag">9 a 13 anos</span><h2>Observatório de Atlantis</h2><p>Cúpula geodésica transparente com vista para o mar. Nas mesas com mapas topográficos interativos, os jogadores atuam como cientistas e exploradores resolvendo crises ecológicas e mistérios oceânicos. Os dados rolam em torres de acrílico cheias de água e bolhas.</p></div><div class='art pic' role='img' aria-label='Cúpula geodésica de vidro com vista para o mar'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#8fd8ff'/><circle cx='345' cy='45' r='22' fill='#ffd86b'/><rect y='150' width='400' height='90' fill='#1666c9'/><path d='M80 175A120 120 0 0 1 320 175Z' fill='#fff' fill-opacity='.35' stroke='#fff' stroke-width='3'/><path d='M80 175L200 80L320 175M140 125H260M200 55V175M110 150L200 55L290 150' fill='none' stroke='#fff' stroke-width='2'/><rect x='140' y='175' width='120' height='10' fill='#0b4f6c'/><rect x='190' y='148' width='20' height='27' fill='#bfeef0' stroke='#fff'/><circle cx='165' cy='168' r='5' fill='#ff6a55'/><circle cx='235' cy='168' r='5' fill='#ffc23c'/></svg></div></div>
+<div class="zone z3"><div><span class="tag" style="background:#7b5cff;color:#fff">14 a 18 anos</span><h2>Sub-Zero Sonar Club</h2><p>Teto de vidro sob uma piscina rasa: a luz do luar cria reflexos aquáticos reais na pista. Som de alta fidelidade, mocktails em tubos de ensaio com gelo seco, batalhas de DJs e pista interativa que acende conforme a pisada. Sem álcool.</p></div><div class='art pic' role='img' aria-label='Pista de dança sob teto de vidro e piscina'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#0b0716'/><path d='M120 0L50 240H190Z M280 0L210 240H350Z' fill='#7b5cff' fill-opacity='.35'/><path d='M0 0H400V50Q300 72 200 50T0 50Z' fill='#2f7bff' fill-opacity='.55'/><path d='M0 60q50 14 100 0t100 0t100 0t100 0' stroke='#9fd0ff' fill='none'/><path d='M30 200L200 168L370 200L200 238Z' fill='#4a2fb8' stroke='#c9b8ff'/><path d='M115 192L200 215L285 192' stroke='#c9b8ff' fill='none'/><circle cx='200' cy='130' r='13' fill='#fff'/><path d='M200 143V190M200 155L180 175M200 155L220 170' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg></div></div>
+<div class="zone z3"><div><span class="tag" style="background:#7b5cff;color:#fff">Todas as idades</span><h2>Hydro-Bowl (Pista Submersa)</h2><p>Bowl e street abaixo da linha d'água das piscinas. Paredes de vidro grosso deixam os skatistas manobrar vendo nadadores e peixes ao lado. Concreto branco polido e curvas orgânicas.</p></div><div class='art pic' role='img' aria-label='Skatista no bowl submerso com peixes atrás do vidro'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#bfeef0'/><rect y='0' width='400' height='110' fill='#12b8a6'/><ellipse cx='90' cy='50' rx='22' ry='10' fill='#ffc23c'/><path d='M112 50l14-9v18Z' fill='#ffc23c'/><ellipse cx='300' cy='75' rx='18' ry='8' fill='#ff6a55'/><path d='M318 75l12-8v16Z' fill='#ff6a55'/><circle cx='210' cy='30' r='8' fill='#fff' fill-opacity='.7'/><path d='M0 100Q200 270 400 100V240H0Z' fill='#f4f7f7'/><path d='M0 100Q200 270 400 100' stroke='#9aa' stroke-width='4' fill='none'/><circle cx='290' cy='150' r='10' fill='#0a2f45'/><path d='M290 160L270 190H312Z' fill='#ff6a55'/><rect x='258' y='190' width='60' height='6' rx='3' fill='#0a2f45'/></svg></div></div>
+<div class="zone z4"><div><span class="tag">HydroLab</span><h2>Parque aquático & Maker Pier</h2><p><b>Hydro-Coaster:</b> toboágua de propulsão magnética, com curvas configuradas num painel antes da descida. <b>Ondas programáveis & Surf Flow</b> em níveis de dificuldade. <b>Arena de Combate Naval:</b> mini-submarinos com câmera FPV em missões de resgate. No <b>Maker Pier</b>: barcos movidos a energia solar ou pressão d'água e upcycling de plástico da praia em pranchas de bodyboard, com impressoras 3D.</p></div><div class='art pic' role='img' aria-label='Toboágua sobre o mar e barco solar do Maker Pier'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#9fe3ff'/><circle cx='60' cy='45' r='24' fill='#ffd86b'/><path d='M20 40C140 40 120 140 230 120S330 60 380 100' stroke='#ff6a55' stroke-width='22' fill='none' stroke-linecap='round'/><path d='M20 40C140 40 120 140 230 120S330 60 380 100' stroke='#ffd0c8' stroke-width='5' fill='none'/><rect y='170' width='400' height='70' fill='#0b6fb8'/><path d='M0 185q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0' stroke='#9fe3ff' stroke-width='3' fill='none'/><path d='M230 195H310L296 215H244Z' fill='#fff'/><path d='M270 195V150' stroke='#fff' stroke-width='4'/><path d='M245 150H295L288 138H252Z' fill='#12b8a6'/></svg></div></div>
+<div class="zone z4"><div><span class="tag">Gastronomia</span><h2>Cryo-Gelato Lab & Lab-Pizza 360°</h2><p>Bento boxes tropicais, mini-burgers de peixe com pães coloridos por espirulina e beterraba, e sorvetes de nitrogênio líquido com popping boba e caldas que mudam de cor. Na Lab-Pizza 360° (Fornalha Orbital), esteiras transparentes levam pizzas assadas em 90 segundos às mesas. O jovem escolhe geometria (quadrada, hexagonal ou cone) e cor da massa: tradicional, espinafre ou carvão ativado.</p></div><div class='art pic' role='img' aria-label='Sorvete com fumaça de nitrogênio e pizza hexagonal'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#ffd27a'/><path d='M80 120L130 120L105 205Z' fill='#d9953a'/><circle cx='105' cy='105' r='30' fill='#ff8fb3'/><circle cx='88' cy='88' r='4' fill='#fff'/><circle cx='120' cy='95' r='4' fill='#4fd1ff'/><path d='M95 60q-18-18 0-34M118 62q18-16 0-32' stroke='#fff' stroke-width='5' fill='none' stroke-linecap='round' opacity='.8'/><polygon points='265,70 315,70 340,115 315,160 265,160 240,115' fill='#e8a33d' stroke='#b8421f' stroke-width='6'/><polygon points='265,85 310,85 328,115 310,145 265,145 247,115' fill='#e0452f'/><circle cx='275' cy='110' r='8' fill='#ffe9a8'/><circle cx='305' cy='125' r='8' fill='#ffe9a8'/><circle cx='290' cy='100' r='6' fill='#2f9e44'/></svg></div></div>
+</div></section>
+
+<section class="page" id="pacotes"><div class="wrap"><h2>Pacotes</h2>
+<p class="note">Valores de referência por pessoa, para apresentação do projeto. Sujeitos a definição comercial.</p>
+<div class="grid">
+<div class="card"><span class="tag">Day Use</span><h3>Explorador</h3><div class="price">R$ 289</div><p>Acesso ao parque e às zonas da sua faixa etária por um dia.</p></div>
+<div class="card"><span class="tag">3 dias · 2 noites</span><h3>Cientista</h3><div class="price">R$ 1.490</div><p>Hospedagem básica, café da manhã, 3 dias de parque e 1 oficina no Maker Pier.</p></div>
+<div class="card"><span class="tag">5 dias · 4 noites</span><h3>Almirante</h3><div class="price">R$ 3.890</div><p>Hospedagem confort, meia pensão, Hydro-Coaster VIP e passeio de observação marinha.</p></div>
+<div class="card"><span class="tag">7 dias · 6 noites</span><h3>Atlantis Premium</h3><div class="price">R$ 9.800</div><p>Suíte vista mar, pensão completa, spa para os pais e experiências exclusivas.</p></div>
+</div>
+<p class="note">Crianças de 3 a 8 anos pagam 50% em todos os pacotes. Ingressos de boate teen apenas para 14 a 18 anos.</p></div></section>
+
+<section class="page" id="hospedagem"><div class="wrap"><h2>Hospedagem</h2>
+<div class="grid">
+<div class="card room"><div class='art pic' role='img' aria-label='Cabana simples na praia'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#bff1ea'/><rect y='150' width='400' height='30' fill='#4fb3b0'/><rect y='180' width='400' height='60' fill='#f2dfb0'/><rect x='140' y='110' width='120' height='80' fill='#fff8e8'/><path d='M125 112L200 60L275 112Z' fill='#b8421f'/><rect x='185' y='140' width='30' height='50' fill='#8a5a2b'/><circle cx='330' cy='50' r='22' fill='#ffd86b'/></svg></div><div class="in"><h3>Cabana Recife</h3><p>Quarto simples e aconchegante, ar-condicionado e varanda. Até 3 pessoas.</p><div class="price">R$ 420/noite</div></div></div>
+<div class="card room"><div class='art pic' role='img' aria-label='Bangalô com piscina compartilhada'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#9fd4ff'/><rect y='170' width='400' height='70' fill='#e8d9a8'/><rect x='200' y='185' width='170' height='40' rx='14' fill='#2f9bff'/><rect x='40' y='105' width='140' height='75' fill='#fff'/><path d='M25 108L110 55L195 108Z' fill='#0b4f6c'/><rect x='70' y='130' width='30' height='50' fill='#12b8a6'/><rect x='120' y='130' width='40' height='30' fill='#bfeef0'/><circle cx='340' cy='45' r='22' fill='#ffd86b'/></svg></div><div class="in"><h3>Bangalô Laguna</h3><p>Ambiente amplo, varanda com rede e piscina compartilhada. Até 4 pessoas.</p><div class="price">R$ 780/noite</div></div></div>
+<div class="card room"><div class='art pic' role='img' aria-label='Villa com jardim e acesso à praia'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#ffd9a0'/><rect y='150' width='400' height='30' fill='#2fb5c9'/><rect y='180' width='400' height='60' fill='#f2dfb0'/><rect x='70' y='100' width='180' height='85' fill='#fff8e8'/><rect x='70' y='92' width='180' height='14' fill='#ff6a55'/><rect x='95' y='125' width='45' height='60' fill='#8fd8ff'/><rect x='170' y='125' width='60' height='40' fill='#8fd8ff'/><path d='M320 190V110' stroke='#8a5a2b' stroke-width='8'/><path d='M320 110q-40-20-60 10M320 110q40-20 60 10M320 110q-10-35-45-40M320 110q10-35 45-40' stroke='#2f9e44' stroke-width='8' fill='none' stroke-linecap='round'/></svg></div><div class="in"><h3>Villa Coral</h3><p>Suíte familiar com cozinha, jardim privativo e acesso direto à praia. Até 6 pessoas.</p><div class="price">R$ 1.350/noite</div></div></div>
+<div class="card room"><div class='art pic' role='img' aria-label='Suíte de luxo com janela para o mar ao pôr do sol'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2a1b4a'/><stop offset='.6' stop-color='#e8654e'/><stop offset='1' stop-color='#ffb45a'/></linearGradient></defs><rect width='400' height='240' fill='#1b1230'/><rect x='30' y='20' width='340' height='150' fill='url(#sk)'/><circle cx='260' cy='125' r='26' fill='#ffd27a'/><rect x='30' y='140' width='340' height='30' fill='#2a3a7a'/><path d='M200 20V170M30 95H370' stroke='#1b1230' stroke-width='6'/><rect x='30' y='170' width='340' height='70' fill='#3a2a5a'/><rect x='50' y='185' width='300' height='25' rx='10' fill='#2fb5c9' opacity='.8'/></svg></div><div class="in"><span class="tag">Luxo</span><h3>Suíte Horizonte</h3><p>Janelas do chão ao teto com vista exuberante para o mar, piscina de borda infinita privativa, mordomo e jantar ao pôr do sol. Até 4 pessoas.</p><div class="price">R$ 3.200/noite</div></div></div>
+</div></div></section>
+
+<section class="page" id="spa"><div class="sunset"><div class="wrap"><h2>Spa, descanso e o bar Crepúsculo</h2>
+<p style="max-width:60ch">Enquanto os filhos exploram suas zonas, os pais têm um refúgio com espreguiçadeiras de frente para o mar, spa e uma hora dourada sem pressa.</p>
+<div class="grid" style="margin-bottom:22px"><div class='art pic' role='img' aria-label='Espreguiçadeiras de frente para o mar ao pôr do sol'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='ss' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6a3a7a'/><stop offset='.7' stop-color='#ff8a5a'/><stop offset='1' stop-color='#ffd27a'/></linearGradient></defs><rect width='400' height='240' fill='url(#ss)'/><circle cx='200' cy='135' r='34' fill='#ffe3a0'/><rect y='150' width='400' height='90' fill='#3a2a5a'/><path d='M0 165q50-8 100 0t100 0t100 0t100 0' stroke='#ffb45a' stroke-width='3' fill='none'/><path d='M60 220L110 195L150 220Z M250 220L300 195L340 220Z' fill='#f6e6d0'/><path d='M360 220V120q-30-25-55-5M360 120q30-25 50-5' stroke='#1b1230' stroke-width='6' fill='none'/></svg></div><div class='art pic' role='img' aria-label='Bar sofisticado com coquetéis'><svg viewBox='0 0 400 240' preserveAspectRatio='xMidYMid slice'><rect width='400' height='240' fill='#2a1b4a'/><rect x='0' y='0' width='400' height='120' fill='#e8654e' opacity='.85'/><circle cx='320' cy='80' r='28' fill='#ffd27a'/><rect y='160' width='400' height='80' fill='#1b1230'/><rect y='156' width='400' height='8' fill='#c9975b'/><path d='M90 100H150L120 140Z M120 140V158M105 158H135' stroke='#ffeede' stroke-width='4' fill='#ffb45a' fill-opacity='.7'/><path d='M230 105H290L260 140Z M260 140V158M245 158H275' stroke='#ffeede' stroke-width='4' fill='#ff6a55' fill-opacity='.7'/><rect x='170' y='60' width='6' height='60' fill='#c9975b'/></svg></div></div><div class="grid">
+<div class="card"><h3>Spa Maré Alta</h3><p>Massagens, hidroterapia, sauna e piscina de águas mornas com vista para o mar.</p></div>
+<div class="card"><h3>Deck do Descanso</h3><p>Cabanas silenciosas, redes e chaises. Zona livre de crianças.</p></div>
+<div class="card"><h3>Bar Crepúsculo</h3><p>Coquetelaria autoral, vinhos selecionados e petiscos finos servidos ao pôr do sol.</p></div>
+</div></div></div></section>
+
+<section class="page" id="saude"><div class="wrap"><h2>Saúde e suporte em acidentes</h2>
+<div class="grid">
+<div class="card"><h3>Equipe médica 24h</h3><p>Médicos, enfermeiros e socorristas aquáticos de plantão durante todo o funcionamento.</p></div>
+<div class="card"><h3>Postos de atendimento</h3><p>Um posto de primeiros socorros em cada zona, com desfibriladores e equipamentos de resgate.</p></div>
+<div class="card"><h3>Remoção e hospital</h3><p>Ambulância própria e protocolo de transferência para hospital de referência.</p></div>
+<div class="card"><h3>Prevenção</h3><p>Pulseiras de identificação, controle de acesso por idade e briefing de segurança em cada atração.</p></div>
+</div></div></section>
+
+<section class="page" id="empresa"><div class="wrap"><h2>Missão, valores e cultura</h2>
+<div class="grid">
+<div class="card"><h3>Missão</h3><p>Transformar o lazer na praia em aprendizado sobre água, engenharia e oceano, com segurança e diversão para cada idade.</p></div>
+<div class="card"><h3>Valores</h3><p>Curiosidade, segurança, sustentabilidade, inclusão e excelência na hospitalidade.</p></div>
+<div class="card"><h3>Cultura</h3><p>Times que experimentam, testam e aprendem, com respeito ao mar e ao visitante.</p></div>
+</div></div></section>
+
+<section class="page" id="publico"><div class="wrap"><h2>Público-alvo</h2>
+<div class="grid">
+<div class="card"><span class="tag">3 a 8</span><h3>Pequenos exploradores</h3><p>Brincar com o lúdico e o tátil.</p></div>
+<div class="card"><span class="tag">9 a 13</span><h3>Pré-adolescentes</h3><p>Jogos, ciência e atmosfera descolada.</p></div>
+<div class="card"><span class="tag">14 a 18</span><h3>Adolescentes</h3><p>Música, skate e tecnologia, sem nada infantil.</p></div>
+<div class="card"><span class="tag">Pais</span><h3>Famílias</h3><p>Casais e famílias que buscam conforto e uma viagem em que todos se divirtam.</p></div>
+</div></div></section>
+
+<section class="page" id="negocio"><div class="wrap"><h2>Fonte de receita e estratégia de crescimento</h2>
+<div class="scroll"><table><tr><th>Fonte de receita</th><th>Descrição</th></tr>
+<tr><td>Ingressos e day use</td><td>Entrada no parque e nas zonas</td></tr>
+<tr><td>Pacotes e hospedagem</td><td>Diárias, pacotes e upgrades</td></tr>
+<tr><td>Gastronomia</td><td>Lab-Pizza, Cryo-Gelato, bar e bento boxes</td></tr>
+<tr><td>Spa e bar</td><td>Tratamentos e coquetelaria</td></tr>
+<tr><td>Oficinas e eventos</td><td>Maker Pier, escolas e eventos corporativos</td></tr>
+<tr><td>Licenciamento e loja</td><td>Pranchas upcycling e produtos da marca</td></tr></table></div>
+<h3 style="margin-top:40px">Estratégia de crescimento</h3>
+<div class="grid"><div class="card"><h3>Fase 1</h3><p>Inaugurar a ilha-piloto e validar a experiência por faixa etária.</p></div>
+<div class="card"><h3>Fase 2</h3><p>Ampliar hospedagens, spa e parcerias com escolas.</p></div>
+<div class="card"><h3>Fase 3</h3><p>Replicar o modelo em outros litorais e licenciar a marca.</p></div></div></div></section>
+
+<section class="page" id="equipe"><div class="wrap"><h2>Organograma</h2>
+<div class="org">
+<div class="node ceo"><small>CEO</small><b>Jerome Cardier</b></div>
+<div class="row">
+<div class="node"><small>CTO</small><b>Cintia Barcelos</b></div>
+<div class="node"><small>Diretora de Marketing</small><b>Ingrid Lagrotta</b></div>
+<div class="node"><small>Diretor de Produto</small><b>Murilo Franco</b></div>
+<div class="node"><small>Diretor Financeiro</small><b>Vinicus Marinho da Cruz</b></div>
+<div class="node"><small>Modelo de Negócio</small><b>Gilson Gratão</b></div>
+</div></div></div></section>
+</main>
+<footer><b>HydroLab</b> · A Ilha da Engenharia & Bio-Aventura<br><span class="note">Site conceitual. Imagens ilustrativas.</span></footer>
+<script>
+(function(){var pages=[].slice.call(document.querySelectorAll('.page')),links=[].slice.call(document.querySelectorAll('#nav a'));
+function show(){var h=(location.hash||'#inicio').slice(1);if(!document.getElementById(h))h='inicio';
+pages.forEach(function(p){p.classList.toggle('on',p.id===h)});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show()})();
+</script></body></html>
